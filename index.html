@@ -1,0 +1,2322 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ACT Promoção da Saúde — Sistema de Design Audiovisual</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      /* ACT Orange Tonal Ramp (Strict Monochrome + Orange) */
+      --act-orange: #E87623;
+      --act-orange-light: #F3924B;
+      --act-orange-deep: #B8530E;
+      --act-orange-tint: rgba(232, 118, 35, 0.16);
+      --act-orange-border: rgba(232, 118, 35, 0.36);
+
+      /* Motion Profile: Confident Keynote Glide */
+      --ease-keynote: cubic-bezier(0.16, 1, 0.3, 1);
+      --dur-micro: 280ms;
+      --dur-enter: 500ms;
+      --dur-exit: 420ms;
+
+      /* Radii: Elevated Keynote Minimal */
+      --r-card: 22px;
+      --r-inner: 16px;
+      --r-pill: 999px;
+
+      /* Fonts */
+      --font-display: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+      --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+    }
+
+    /* Adaptive Dual-Mode: Obsidian Primary (Default) */
+    [data-theme="dark"] {
+      --bg-canvas: #0B0C0E;
+      --bg-surface: #14161A;
+      --bg-surface-2: #1C1F25;
+      --bg-glass: rgba(20, 22, 26, 0.78);
+      --border-subtle: rgba(255, 255, 255, 0.09);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --text-primary: #F7F6F3;
+      --text-secondary: #A3A7B0;
+      --text-muted: #707580;
+      --accent-text: #E87623;
+      --shadow-card: 0 24px 48px -16px rgba(0, 0, 0, 0.65);
+      --shadow-soft: 0 12px 28px -10px rgba(0, 0, 0, 0.45);
+      --grid-line: rgba(255, 255, 255, 0.035);
+    }
+
+    /* Adaptive Dual-Mode: Editorial Paper (Light) */
+    [data-theme="light"] {
+      --bg-canvas: #F7F6F3;
+      --bg-surface: #FFFFFF;
+      --bg-surface-2: #EFEDE8;
+      --bg-glass: rgba(255, 255, 255, 0.84);
+      --border-subtle: rgba(11, 12, 14, 0.08);
+      --border-strong: rgba(11, 12, 14, 0.16);
+      --text-primary: #111317;
+      --text-secondary: #525760;
+      --text-muted: #767C87;
+      --accent-text: #B8530E;
+      --act-orange-tint: rgba(232, 118, 35, 0.12);
+      --shadow-card: 0 20px 44px -16px rgba(11, 12, 14, 0.10);
+      --shadow-soft: 0 10px 24px -10px rgba(11, 12, 14, 0.08);
+      --grid-line: rgba(11, 12, 14, 0.04);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-family: var(--font-body);
+      background: var(--bg-canvas);
+      color: var(--text-primary);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      background: var(--bg-canvas);
+      color: var(--text-primary);
+      transition: background var(--dur-enter) var(--ease-keynote), color var(--dur-enter) var(--ease-keynote);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* Top Sticky Glass Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      background: var(--bg-glass);
+      border-bottom: 1px solid var(--border-subtle);
+      transition: background var(--dur-enter) var(--ease-keynote), border-color var(--dur-enter) var(--ease-keynote);
+    }
+
+    .topbar-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 14px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand-mark {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text-primary);
+      flex-shrink: 0;
+    }
+
+    .brand-dot {
+      width: 34px;
+      height: 34px;
+      border-radius: 11px;
+      background: var(--act-orange);
+      display: grid;
+      place-items: center;
+      color: #0B0C0E;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 13px;
+      letter-spacing: -0.02em;
+      box-shadow: 0 8px 20px -6px rgba(232, 118, 35, 0.55);
+    }
+
+    .brand-title {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 15px;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+
+    .brand-sub {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-secondary);
+      display: block;
+    }
+
+    .nav-pills {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .nav-pills::-webkit-scrollbar { display: none; }
+
+    .nav-pills a {
+      text-decoration: none;
+      color: var(--text-secondary);
+      font-size: 13px;
+      font-weight: 500;
+      padding: 7px 12px;
+      border-radius: var(--r-pill);
+      white-space: nowrap;
+      transition: all var(--dur-micro) var(--ease-keynote);
+    }
+
+    .nav-pills a:hover,
+    .nav-pills a.active {
+      color: var(--text-primary);
+      background: var(--bg-surface-2);
+    }
+
+    .theme-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      padding: 7px 14px;
+      border-radius: var(--r-pill);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: all var(--dur-micro) var(--ease-keynote);
+    }
+
+    .theme-toggle:hover {
+      border-color: var(--act-orange);
+      transform: translateY(-1px);
+    }
+
+    .theme-indicator {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--act-orange);
+    }
+
+    /* Main Layout */
+    main {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 40px 28px 120px;
+    }
+
+    section {
+      margin-bottom: 92px;
+      scroll-margin-top: 86px;
+    }
+
+    .section-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent-text);
+      margin-bottom: 10px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .section-eyebrow::before {
+      content: "";
+      width: 18px;
+      height: 2px;
+      background: var(--act-orange);
+      border-radius: 2px;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: var(--font-display);
+      letter-spacing: -0.03em;
+      color: var(--text-primary);
+    }
+
+    h2 {
+      font-size: clamp(28px, 3.2vw, 40px);
+      line-height: 1.1;
+      margin-bottom: 12px;
+    }
+
+    .section-lead {
+      font-size: 16px;
+      color: var(--text-secondary);
+      max-width: 720px;
+      margin-bottom: 32px;
+    }
+
+    /* Cards: Elevated Keynote Minimal */
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--r-card);
+      padding: 28px;
+      box-shadow: var(--shadow-card);
+      transition: background var(--dur-enter) var(--ease-keynote), border-color var(--dur-micro) var(--ease-keynote), transform var(--dur-enter) var(--ease-keynote);
+    }
+
+    .card-subtle {
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--r-inner);
+      padding: 20px;
+    }
+
+    /* Hero Section */
+    .hero-card {
+      position: relative;
+      overflow: hidden;
+      padding: clamp(32px, 5vw, 56px);
+      background:
+        radial-gradient(650px 360px at 92% 8%, rgba(232, 118, 35, 0.14), transparent 65%),
+        var(--bg-surface);
+    }
+
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 13px;
+      border-radius: var(--r-pill);
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 500;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-surface-2);
+      color: var(--text-secondary);
+    }
+
+    .pill.orange {
+      background: var(--act-orange-tint);
+      border-color: var(--act-orange-border);
+      color: var(--accent-text);
+    }
+
+    .hero-title {
+      font-size: clamp(36px, 5.2vw, 62px);
+      line-height: 1.04;
+      margin-bottom: 18px;
+      max-width: 920px;
+    }
+
+    .hero-title span {
+      color: var(--act-orange);
+    }
+
+    .hero-desc {
+      font-size: 17px;
+      color: var(--text-secondary);
+      max-width: 720px;
+      margin-bottom: 34px;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 14px;
+    }
+
+    .kpi-item {
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--r-inner);
+      padding: 16px 18px;
+    }
+
+    .kpi-label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .kpi-value {
+      font-family: var(--font-display);
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .kpi-note {
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    /* Ratio Bar 90/10 */
+    .ratio-bar-wrap {
+      margin-top: 28px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .ratio-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .ratio-bar {
+      height: 14px;
+      border-radius: var(--r-pill);
+      overflow: hidden;
+      display: flex;
+      border: 1px solid var(--border-strong);
+    }
+
+    .ratio-obs { width: 52%; background: #0B0C0E; }
+    .ratio-pap { width: 28%; background: #F7F6F3; }
+    .ratio-gry { width: 10%; background: #6E737E; }
+    .ratio-org { width: 10%; background: #E87623; }
+
+    /* Color System */
+    .toolbar-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .segmented {
+      display: inline-flex;
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--r-pill);
+      padding: 4px;
+      gap: 4px;
+    }
+
+    .segmented button {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 500;
+      padding: 7px 14px;
+      border-radius: var(--r-pill);
+      cursor: pointer;
+      transition: all var(--dur-micro) var(--ease-keynote);
+    }
+
+    .segmented button.active {
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .swatch-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .swatch-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 20px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform var(--dur-micro) var(--ease-keynote), border-color var(--dur-micro) var(--ease-keynote);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .swatch-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--act-orange);
+    }
+
+    .swatch-preview {
+      height: 112px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .swatch-tag {
+      align-self: flex-start;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 600;
+      padding: 4px 9px;
+      border-radius: var(--r-pill);
+      backdrop-filter: blur(8px);
+    }
+
+    .swatch-copy-hint {
+      align-self: flex-end;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      opacity: 0.78;
+    }
+
+    .swatch-body {
+      padding: 16px;
+    }
+
+    .swatch-name {
+      font-family: var(--font-display);
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .swatch-code {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--accent-text);
+      margin-bottom: 8px;
+      word-break: break-all;
+    }
+
+    .swatch-use {
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      line-height: 1.45;
+    }
+
+    /* WCAG Table */
+    .table-wrap {
+      overflow-x: auto;
+      border-radius: var(--r-inner);
+      border: 1px solid var(--border-subtle);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    th {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      background: var(--bg-surface-2);
+    }
+
+    tr:last-child td { border-bottom: none; }
+
+    .badge-wcag {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: var(--r-pill);
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border-strong);
+      color: var(--text-primary);
+    }
+
+    .badge-wcag.accent {
+      background: var(--act-orange-tint);
+      border-color: var(--act-orange-border);
+      color: var(--accent-text);
+    }
+
+    /* Typography Section */
+    .type-sandbox {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    .type-input {
+      width: 100%;
+      padding: 14px 18px;
+      border-radius: var(--r-inner);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface-2);
+      color: var(--text-primary);
+      font-family: var(--font-body);
+      font-size: 15px;
+      outline: none;
+      transition: border-color var(--dur-micro) var(--ease-keynote);
+    }
+
+    .type-input:focus {
+      border-color: var(--act-orange);
+    }
+
+    .type-row {
+      display: grid;
+      grid-template-columns: 240px 1fr;
+      gap: 24px;
+      align-items: center;
+      padding: 22px 0;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .type-row:last-child { border-bottom: none; padding-bottom: 0; }
+
+    .type-meta {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .type-meta strong {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 15px;
+      color: var(--text-primary);
+      margin-bottom: 4px;
+    }
+
+    .type-sample {
+      overflow-wrap: anywhere;
+    }
+
+    /* Motion Playground */
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 20px;
+    }
+
+    .motion-stage {
+      position: relative;
+      height: 250px;
+      border-radius: var(--r-inner);
+      background:
+        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px),
+        var(--bg-surface-2);
+      background-size: 28px 28px;
+      border: 1px solid var(--border-subtle);
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+
+    .motion-demo-card {
+      width: min(360px, 88%);
+      padding: 20px 22px;
+      border-radius: 20px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      box-shadow: var(--shadow-card);
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      transform: translateY(0) scale(1);
+      opacity: 1;
+      transition: transform 500ms cubic-bezier(0.16, 1, 0.3, 1), opacity 500ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .motion-demo-card.is-hidden {
+      transform: translateY(28px) scale(0.98);
+      opacity: 0;
+      transition: transform 420ms cubic-bezier(0.16, 1, 0.3, 1), opacity 340ms ease-out;
+    }
+
+    .motion-bar {
+      width: 5px;
+      height: 46px;
+      border-radius: 4px;
+      background: var(--act-orange);
+      flex-shrink: 0;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: none;
+      background: var(--act-orange);
+      color: #0B0C0E;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 13.5px;
+      padding: 10px 18px;
+      border-radius: var(--r-pill);
+      cursor: pointer;
+      transition: transform var(--dur-micro) var(--ease-keynote), background var(--dur-micro) var(--ease-keynote);
+    }
+
+    .btn-primary:hover {
+      background: var(--act-orange-light);
+      transform: translateY(-1px);
+    }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface-2);
+      color: var(--text-primary);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 500;
+      padding: 9px 15px;
+      border-radius: var(--r-pill);
+      cursor: pointer;
+      transition: all var(--dur-micro) var(--ease-keynote);
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--act-orange);
+    }
+
+    .code-box {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      line-height: 1.65;
+      background: #0B0C0E;
+      color: #F7F6F3;
+      padding: 16px 18px;
+      border-radius: var(--r-inner);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      overflow-x: auto;
+      white-space: pre;
+    }
+
+    .code-box .hl { color: #E87623; }
+    .code-box .cm { color: #7C828E; }
+
+    /* Interactive Video Stage Simulator */
+    .simulator-layout {
+      display: grid;
+      grid-template-columns: 330px 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .sim-controls {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .control-group label {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .toggle-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .toggle-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 14px;
+      border-radius: 13px;
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border-subtle);
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 500;
+      user-select: none;
+    }
+
+    .toggle-item input {
+      accent-color: var(--act-orange);
+      width: 16px;
+      height: 16px;
+      cursor: pointer;
+    }
+
+    .sim-input {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 11px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface-2);
+      color: var(--text-primary);
+      font-family: var(--font-body);
+      font-size: 13px;
+      margin-bottom: 8px;
+      outline: none;
+    }
+
+    .sim-input:focus { border-color: var(--act-orange); }
+
+    .stage-wrapper {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 24px;
+      border-radius: var(--r-card);
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border-subtle);
+      min-height: 500px;
+    }
+
+    .video-frame {
+      position: relative;
+      width: 100%;
+      max-width: 820px;
+      aspect-ratio: 16 / 9;
+      border-radius: 18px;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 64% 32%, rgba(235, 226, 214, 0.20), transparent 46%),
+        radial-gradient(circle at 26% 72%, rgba(232, 118, 35, 0.10), transparent 50%),
+        linear-gradient(135deg, #272A30 0%, #16181D 52%, #1E2025 100%);
+      box-shadow: 0 32px 64px -20px rgba(0, 0, 0, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      transition: all var(--dur-enter) var(--ease-keynote);
+      container-type: inline-size;
+    }
+
+    .video-frame.is-vertical {
+      max-width: 330px;
+      aspect-ratio: 9 / 16;
+    }
+
+    /* Simulated Interview Subject Silhouette (Naturalistic Clean Grade) */
+    .footage-subject {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    .footage-subject::before {
+      content: "";
+      position: absolute;
+      width: 34%;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: radial-gradient(circle at 40% 35%, rgba(255,255,255,0.14), rgba(255,255,255,0.03) 70%);
+      top: 18%;
+      left: 50%;
+      transform: translateX(-50%);
+      filter: blur(2px);
+    }
+
+    .footage-subject::after {
+      content: "";
+      position: absolute;
+      width: 62%;
+      height: 46%;
+      border-radius: 50% 50% 0 0;
+      background: linear-gradient(180deg, rgba(255,255,255,0.09), rgba(11,12,14,0.22));
+      bottom: -8%;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    .footage-meta {
+      position: absolute;
+      top: 4%;
+      left: 4%;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: rgba(247, 246, 243, 0.45);
+      letter-spacing: 0.04em;
+    }
+
+    /* Logo Bug: Top-Right 40% Opacity */
+    .v-logo-bug {
+      position: absolute;
+      top: 4.5%;
+      right: 4%;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      opacity: 0.40;
+      color: #F7F6F3;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 12px;
+      letter-spacing: -0.02em;
+      transition: opacity var(--dur-micro) var(--ease-keynote);
+      z-index: 12;
+    }
+
+    .v-logo-bug .mini-mark {
+      width: 20px;
+      height: 20px;
+      border-radius: 6px;
+      background: #F7F6F3;
+      color: #0B0C0E;
+      display: grid;
+      place-items: center;
+      font-size: 9px;
+      font-weight: 700;
+    }
+
+    /* Lower Third (Tarja) */
+    .v-lower-third {
+      position: absolute;
+      left: 4.5%;
+      bottom: 22%;
+      max-width: 58%;
+      padding: 14px 20px 14px 18px;
+      border-radius: 18px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      box-shadow: 0 18px 36px -12px rgba(0, 0, 0, 0.52);
+      z-index: 15;
+      transition: transform 500ms cubic-bezier(0.16, 1, 0.3, 1), opacity 500ms cubic-bezier(0.16, 1, 0.3, 1), background 300ms ease;
+    }
+
+    .video-frame.is-vertical .v-lower-third {
+      left: 6%;
+      right: 16%;
+      max-width: none;
+      bottom: 33%;
+      padding: 11px 14px;
+      border-radius: 15px;
+    }
+
+    .v-lower-third.lt-dark {
+      background: rgba(17, 19, 23, 0.86);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #F7F6F3;
+    }
+
+    .v-lower-third.lt-light {
+      background: rgba(247, 246, 243, 0.94);
+      border: 1px solid rgba(11, 12, 14, 0.10);
+      color: #111317;
+    }
+
+    .v-lower-third.lt-anim-out {
+      transform: translateY(22px);
+      opacity: 0;
+    }
+
+    .lt-accent-bar {
+      width: 4px;
+      align-self: stretch;
+      border-radius: 4px;
+      background: #E87623;
+      flex-shrink: 0;
+    }
+
+    .lt-name {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 16px;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+    }
+
+    .lt-role {
+      font-family: var(--font-body);
+      font-size: 11.5px;
+      opacity: 0.78;
+      margin-top: 3px;
+      line-height: 1.3;
+    }
+
+    /* Unified Institutional Accessibility Caption Pill (2 lines) */
+    .v-caption {
+      position: absolute;
+      left: 50%;
+      bottom: 5.5%;
+      transform: translateX(-50%);
+      max-width: 62%;
+      padding: 10px 18px;
+      border-radius: 14px;
+      background: rgba(11, 12, 14, 0.88);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #F7F6F3;
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 13.5px;
+      line-height: 1.35;
+      text-align: center;
+      box-shadow: 0 12px 28px -8px rgba(0, 0, 0, 0.6);
+      z-index: 16;
+      transition: all var(--dur-enter) var(--ease-keynote);
+    }
+
+    .video-frame.has-libras:not(.is-vertical) .v-caption {
+      left: 38%;
+      max-width: 62%;
+    }
+
+    .video-frame.is-vertical .v-caption {
+      bottom: 22%;
+      max-width: 82%;
+      font-size: 12px;
+      padding: 8px 13px;
+    }
+
+    /* Mandatory JetBrains Mono Source Citation */
+    .v-source {
+      position: absolute;
+      top: 10%;
+      left: 4.5%;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.02em;
+      color: rgba(247, 246, 243, 0.85);
+      background: rgba(11, 12, 14, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 5px 10px;
+      border-radius: 8px;
+      backdrop-filter: blur(10px);
+      z-index: 14;
+    }
+
+    .video-frame.is-vertical .v-source {
+      top: 14%;
+      left: 6%;
+      font-size: 9px;
+    }
+
+    /* Safe Zones & LIBRAS Overlay */
+    .v-safe-overlay {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 18;
+    }
+
+    .safe-margin-box {
+      position: absolute;
+      inset: 4.5%;
+      border: 1px dashed rgba(232, 118, 35, 0.55);
+      border-radius: 6px;
+    }
+
+    .libras-box {
+      position: absolute;
+      right: 4%;
+      bottom: 5.5%;
+      width: 22%;
+      height: 34%;
+      border-radius: 14px;
+      border: 1.5px dashed #E87623;
+      background: rgba(232, 118, 35, 0.14);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 8px;
+      color: #F7F6F3;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 600;
+    }
+
+    .libras-box span {
+      font-size: 8.5px;
+      opacity: 0.8;
+      margin-top: 4px;
+      font-weight: 400;
+    }
+
+    .reels-dead-top,
+    .reels-dead-bottom,
+    .reels-dead-right {
+      display: none;
+      position: absolute;
+      background: rgba(232, 118, 35, 0.14);
+      border: 1px dashed rgba(232, 118, 35, 0.55);
+      font-family: var(--font-mono);
+      font-size: 9px;
+      color: #F7F6F3;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .video-frame.is-vertical .libras-box { display: none; }
+    .video-frame.is-vertical .reels-dead-top {
+      display: flex; top: 0; left: 0; right: 0; height: 13%;
+    }
+    .video-frame.is-vertical .reels-dead-bottom {
+      display: flex; bottom: 0; left: 0; right: 0; height: 21%;
+    }
+    .video-frame.is-vertical .reels-dead-right {
+      display: flex; right: 0; top: 45%; bottom: 21%; width: 15%; writing-mode: vertical-rl;
+    }
+
+    /* Modular End Card Overlay (Coalition / Partners) */
+    .v-endcard {
+      position: absolute;
+      inset: 0;
+      z-index: 22;
+      background:
+        radial-gradient(420px 260px at 82% 18%, rgba(232, 118, 35, 0.18), transparent 65%),
+        #0B0C0E;
+      color: #F7F6F3;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 7%;
+      transition: opacity var(--dur-enter) var(--ease-keynote);
+    }
+
+    .endcard-main {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-width: 82%;
+    }
+
+    .endcard-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: #E87623;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .endcard-cta {
+      font-family: var(--font-display);
+      font-size: clamp(18px, 3cqw, 28px);
+      font-weight: 700;
+      line-height: 1.1;
+      letter-spacing: -0.025em;
+    }
+
+    .endcard-url {
+      display: inline-flex;
+      align-self: flex-start;
+      margin-top: 4px;
+      padding: 7px 14px;
+      border-radius: var(--r-pill);
+      background: #E87623;
+      color: #0B0C0E;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    .endcard-coalition {
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      padding-top: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .coalition-slots {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .slot-box {
+      padding: 6px 11px;
+      border-radius: 9px;
+      border: 1px dashed rgba(255, 255, 255, 0.28);
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      color: rgba(247, 246, 243, 0.72);
+    }
+
+    .slot-box.primary {
+      border-style: solid;
+      border-color: rgba(232, 118, 35, 0.5);
+      background: rgba(232, 118, 35, 0.12);
+      color: #F7F6F3;
+      font-family: var(--font-display);
+      font-weight: 700;
+    }
+
+    .hidden-layer {
+      display: none !important;
+    }
+
+    /* Dual Packaging Mockups (YouTube 16:9 + Reels 9:16) */
+    .packaging-grid {
+      display: grid;
+      grid-template-columns: 1.45fr 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .thumb-16x9 {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      border-radius: 20px;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 75% 40%, rgba(247, 246, 243, 0.16), transparent 46%),
+        linear-gradient(105deg, #0B0C0E 0%, #15171C 48%, #282B33 100%);
+      border: 1px solid var(--border-strong);
+      box-shadow: var(--shadow-card);
+      padding: 7%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      color: #F7F6F3;
+    }
+
+    .thumb-headline {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: clamp(24px, 3.3vw, 42px);
+      line-height: 1.02;
+      letter-spacing: -0.035em;
+      max-width: 62%;
+    }
+
+    .thumb-accent-line {
+      width: 56px;
+      height: 6px;
+      border-radius: 6px;
+      background: #E87623;
+      margin-bottom: 14px;
+    }
+
+    .yt-duration {
+      position: absolute;
+      right: 14px;
+      bottom: 14px;
+      background: rgba(11, 12, 14, 0.9);
+      color: #F7F6F3;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 3px 7px;
+      border-radius: 6px;
+    }
+
+    .reels-cover-wrap {
+      display: flex;
+      justify-content: center;
+    }
+
+    .reels-9x16 {
+      position: relative;
+      width: 245px;
+      aspect-ratio: 9 / 16;
+      border-radius: 22px;
+      overflow: hidden;
+      background: #F7F6F3;
+      color: #111317;
+      border: 1px solid var(--border-strong);
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .reels-4x5-frame {
+      border: 1.5px dashed rgba(232, 118, 35, 0.72);
+      border-radius: 16px;
+      padding: 18px 16px;
+      background: #FFFFFF;
+      box-shadow: 0 14px 30px -12px rgba(11, 12, 14, 0.14);
+      position: relative;
+    }
+
+    .reels-crop-label {
+      position: absolute;
+      top: -10px;
+      right: 12px;
+      background: #E87623;
+      color: #0B0C0E;
+      font-family: var(--font-mono);
+      font-size: 9px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 99px;
+    }
+
+    .reels-title {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 22px;
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      margin: 10px 0 12px;
+      color: #111317;
+    }
+
+    /* Toast Notification */
+    .toast {
+      position: fixed;
+      right: 24px;
+      bottom: 24px;
+      z-index: 999;
+      background: #0B0C0E;
+      color: #F7F6F3;
+      border: 1px solid rgba(232, 118, 35, 0.55);
+      padding: 12px 18px;
+      border-radius: 14px;
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      box-shadow: 0 20px 44px -12px rgba(0, 0, 0, 0.65);
+      transform: translateY(20px);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 360ms var(--ease-keynote);
+    }
+
+    .toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    @media (max-width: 960px) {
+      .simulator-layout,
+      .packaging-grid,
+      .type-row {
+        grid-template-columns: 1fr;
+      }
+      .nav-pills { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Sticky Navigation -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand-mark" href="#visao-geral">
+        <div class="brand-dot">ACT</div>
+        <div>
+          <span class="brand-title">ACT Promoção da Saúde</span>
+          <span class="brand-sub">Sistema de Design Audiovisual · v1.0</span>
+        </div>
+      </a>
+
+      <nav class="nav-pills" aria-label="Navegação do guia">
+        <a href="#visao-geral" class="active">01. Visão Geral</a>
+        <a href="#cores">02. Cores</a>
+        <a href="#tipografia">03. Tipografia</a>
+        <a href="#motion">04. Motion &amp; Áudio</a>
+        <a href="#simulador">05. Simulador MOGRT</a>
+        <a href="#capas">06. Capas</a>
+        <a href="#tecnico">07. Specs Premiere/AE</a>
+      </nav>
+
+      <button class="theme-toggle" id="themeToggle" type="button" title="Alternar polaridade entre Obsidian e Papel Editorial">
+        <span class="theme-indicator"></span>
+        <span id="themeLabel">Modo Obsidian</span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- 01. VISÃO GERAL -->
+    <section id="visao-geral">
+      <div class="card hero-card">
+        <div class="hero-badges">
+          <span class="pill orange">ACT Promoção da Saúde</span>
+          <span class="pill">Editorial Tech × Elevated Keynote Minimal</span>
+          <span class="pill">Adobe Premiere Pro + After Effects</span>
+          <span class="pill">Híbrido 16:9 + 9:16 · 30 fps</span>
+        </div>
+
+        <h1 class="hero-title">Clareza institucional com <span>precisão editorial</span> em cada quadro.</h1>
+        <p class="hero-desc">
+          Guia vivo da linguagem audiovisual da <strong>ACT Promoção da Saúde</strong>. Construído sob polaridade adaptativa
+          (<strong>Obsidian + Papel Editorial</strong>), rigor monocromático com acento exclusivo em <strong>Laranja ACT (#E87623)</strong>,
+          superfícies elevadas suaves e acessibilidade nativa em legendas e LIBRAS.
+        </p>
+
+        <div class="kpi-grid">
+          <div class="kpi-item">
+            <div class="kpi-label">Paleta Oficial</div>
+            <div class="kpi-value">Mono + #E87623</div>
+            <div class="kpi-note">90% neutro · 10% Laranja ACT</div>
+          </div>
+          <div class="kpi-item">
+            <div class="kpi-label">Tipografia</div>
+            <div class="kpi-value">Space + Inter + Mono</div>
+            <div class="kpi-note">Display, Corpo/Legenda &amp; Fontes</div>
+          </div>
+          <div class="kpi-item">
+            <div class="kpi-label">Física de Motion</div>
+            <div class="kpi-value">Keynote Glide</div>
+            <div class="kpi-note">Expo Out · 450–600ms · Zero bounce</div>
+          </div>
+          <div class="kpi-item">
+            <div class="kpi-label">Master &amp; Áudio</div>
+            <div class="kpi-value">4K / 9:16 · 30 fps</div>
+            <div class="kpi-note">-14 LUFS · -1 dBTP · H.264 / ProRes</div>
+          </div>
+        </div>
+
+        <div class="ratio-bar-wrap">
+          <div class="ratio-header">
+            <span>Proporção Cromática em Vídeo — Regra 90 / 10</span>
+            <span>52% Obsidian · 28% Papel Editorial · 10% Cinzas · <strong style="color:var(--accent-text)">10% Laranja ACT</strong></span>
+          </div>
+          <div class="ratio-bar" aria-label="Proporção cromática 90% monocromático e 10% Laranja ACT">
+            <div class="ratio-obs" title="52% Obsidian #0B0C0E"></div>
+            <div class="ratio-pap" title="28% Papel Editorial #F7F6F3"></div>
+            <div class="ratio-gry" title="10% Neutros"></div>
+            <div class="ratio-org" title="10% Laranja ACT #E87623"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02. CORES & CONTRASTE WCAG -->
+    <section id="cores">
+      <span class="section-eyebrow">02 · Sistema Cromático</span>
+      <h2>Monocromático Estrito + Laranja ACT</h2>
+      <p class="section-lead">
+        Nenhuma cor secundária compete com a mensagem. O preto Obsidian e o branco Papel Editorial criam respiro e credibilidade,
+        enquanto o <strong>#E87623</strong> direciona o olhar para evidências, nomes e chamadas à ação. Clique em qualquer cartão para copiar.
+      </p>
+
+      <div class="toolbar-row">
+        <div class="segmented" role="group" aria-label="Formato de cópia de cor">
+          <button type="button" class="active" data-copy-mode="hex">Copiar HEX</button>
+          <button type="button" data-copy-mode="rgb">Copiar RGB</button>
+          <button type="button" data-copy-mode="ae">Copiar After Effects [r,g,b,1]</button>
+        </div>
+        <span class="pill">Dica: alterne o tema no topo para validar os dois modos</span>
+      </div>
+
+      <div class="swatch-grid" id="swatchGrid"></div>
+
+      <div class="card">
+        <h3 style="font-size: 20px; margin-bottom: 6px;">Matriz de Contraste &amp; Acessibilidade (WCAG)</h3>
+        <p style="font-size: 14px; color: var(--text-secondary); margin-bottom: 18px;">
+          Em comunicação de saúde pública, legibilidade é inegociável. Respeite o uso do passo tonal <strong>#B8530E</strong> quando precisar de texto pequeno em laranja sobre fundo claro.
+        </p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Combinação</th>
+                <th>Razão WCAG</th>
+                <th>Nível</th>
+                <th>Regra de Aplicação em Vídeo</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>#F7F6F3</strong> sobre <strong>#0B0C0E</strong> (Obsidian)</td>
+                <td><code>18.1 : 1</code></td>
+                <td><span class="badge-wcag">AAA</span></td>
+                <td>Títulos principais, legendas acessíveis, telas de capítulo e tela final.</td>
+              </tr>
+              <tr>
+                <td><strong>#111317</strong> sobre <strong>#F7F6F3</strong> (Papel)</td>
+                <td><code>17.4 : 1</code></td>
+                <td><span class="badge-wcag">AAA</span></td>
+                <td>Tarjas claras, cartelas editoriais claras e capas de Reels 9:16.</td>
+              </tr>
+              <tr>
+                <td><strong>#E87623</strong> sobre <strong>#0B0C0E</strong> (Obsidian)</td>
+                <td><code>6.9 : 1</code></td>
+                <td><span class="badge-wcag accent">AA / AAA Grande</span></td>
+                <td>Títulos em destaque, rótulos mono, barras de ênfase e ícones sobre fundo escuro.</td>
+              </tr>
+              <tr>
+                <td><strong>#E87623</strong> sobre <strong>#F7F6F3</strong> (Papel)</td>
+                <td><code>2.9 : 1</code></td>
+                <td><span class="badge-wcag">Apenas Gráfico</span></td>
+                <td>Usar apenas em barras, traços, badges preenchidos ou títulos muito grandes (&ge; 48px bold).</td>
+              </tr>
+              <tr>
+                <td><strong>#B8530E</strong> sobre <strong>#F7F6F3</strong> (Papel)</td>
+                <td><code>4.8 : 1</code></td>
+                <td><span class="badge-wcag accent">AA Texto</span></td>
+                <td>Passo tonal obrigatório para texto pequeno ou tags laranja em superfícies claras.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03. TIPOGRAFIA -->
+    <section id="tipografia">
+      <span class="section-eyebrow">03 · Sistema Tipográfico</span>
+      <h2>Geometric Sans + Technical Mono</h2>
+      <p class="section-lead">
+        <strong>Space Grotesk</strong> traz presença editorial contemporânea; <strong>Inter</strong> garante leitura impecável em legendas e cargos;
+        <strong>JetBrains Mono</strong> assina fontes científicas, leis, dados e especificações técnicas.
+      </p>
+
+      <div class="card">
+        <div class="toolbar-row">
+          <div class="segmented" id="typeFormatSwitch">
+            <button type="button" class="active" data-format="4k">Escala 16:9 · 4K UHD (3840×2160)</button>
+            <button type="button" data-format="9x16">Escala 9:16 · Reels/Shorts (1080×1920)</button>
+          </div>
+          <span class="pill orange">Instale os arquivos em 00_Brand_System/03_Fonts/</span>
+        </div>
+
+        <div class="type-sandbox">
+          <input
+            type="text"
+            id="typeLiveInput"
+            class="type-input"
+            value="Políticas públicas salvam vidas."
+            aria-label="Texto de teste tipográfico"
+            placeholder="Digite um título ou frase para testar nas 3 famílias..."
+          />
+
+          <div class="type-row">
+            <div class="type-meta">
+              <strong>Display / Título Principal</strong>
+              <span id="metaHero">Space Grotesk · Bold 700 · 128px · -3%</span>
+            </div>
+            <div class="type-sample" id="sampleHero" style="font-family:var(--font-display); font-weight:700; font-size:44px; line-height:1.05; letter-spacing:-0.03em;">
+              Políticas públicas salvam vidas.
+            </div>
+          </div>
+
+          <div class="type-row">
+            <div class="type-meta">
+              <strong>Tarja / Nome do Porta-Voz</strong>
+              <span id="metaName">Space Grotesk · Bold 700 · 56px · -1.5%</span>
+            </div>
+            <div class="type-sample" style="font-family:var(--font-display); font-weight:700; font-size:28px; line-height:1.15; letter-spacing:-0.015em;">
+              Dra. Helena Vasconcelos
+            </div>
+          </div>
+
+          <div class="type-row">
+            <div class="type-meta">
+              <strong>Legenda Institucional &amp; Corpo</strong>
+              <span id="metaCaption">Inter · SemiBold 600 · 52px · Máx. 2 linhas</span>
+            </div>
+            <div class="type-sample" id="sampleBody" style="font-family:var(--font-body); font-weight:600; font-size:20px; line-height:1.38;">
+              Políticas públicas salvam vidas. A regulação baseada em evidências protege toda a população.
+            </div>
+          </div>
+
+          <div class="type-row">
+            <div class="type-meta">
+              <strong>Fonte Científica &amp; Metadados</strong>
+              <span id="metaMono">JetBrains Mono · Medium 500 · 26px · +2%</span>
+            </div>
+            <div class="type-sample" style="font-family:var(--font-mono); font-weight:500; font-size:14px; letter-spacing:0.02em; color:var(--accent-text);">
+              FONTE: ORGANIZAÇÃO MUNDIAL DA SAÚDE (OMS) · RELATÓRIO VIGITEL 2026
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04. MOTION & IDENTIDADE SONORA -->
+    <section id="motion">
+      <span class="section-eyebrow">04 · Física de Movimento, Cor &amp; Som</span>
+      <h2>Confident Keynote Glide &amp; Áudio Tátil</h2>
+      <p class="section-lead">
+        Movimentos serenos transmitem rigor científico. Sem saltos elásticos ou exageros: entrada em desaceleração exponencial suave
+        (<code>cubic-bezier(0.16, 1, 0.3, 1)</code>) e saída 15–20% mais ágil.
+      </p>
+
+      <div class="two-col">
+        <div class="card">
+          <h3 style="font-size: 20px; margin-bottom: 14px;">Playground da Curva (500ms · Expo Out)</h3>
+
+          <div class="motion-stage">
+            <div class="motion-demo-card" id="motionDemoCard">
+              <div class="motion-bar"></div>
+              <div>
+                <div style="font-family:var(--font-mono); font-size:10.5px; color:var(--accent-text); margin-bottom:2px;">KEYNOTE GLIDE · 500MS</div>
+                <div style="font-family:var(--font-display); font-weight:700; font-size:17px; line-height:1.15;">ACT Promoção da Saúde</div>
+                <div style="font-size:12.5px; color:var(--text-secondary);">Deslocamento 28px + Opacidade 0→100%</div>
+              </div>
+            </div>
+          </div>
+
+          <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:18px;">
+            <button type="button" class="btn-primary" id="replayMotionBtn">▶ Reproduzir Entrada (500ms)</button>
+            <button type="button" class="btn-ghost" id="toggleMotionBtn">Alternar Entrada / Saída</button>
+          </div>
+
+          <!-- Bezier Visual SVG -->
+          <div class="card-subtle" style="display:flex; align-items:center; gap:18px; flex-wrap:wrap;">
+            <svg width="110" height="82" viewBox="0 0 110 82" fill="none" aria-label="Gráfico da curva cubic-bezier 0.16, 1, 0.3, 1">
+              <rect x="6" y="6" width="98" height="70" rx="10" stroke="currentColor" stroke-opacity="0.18" />
+              <line x1="14" y1="68" x2="96" y2="14" stroke="currentColor" stroke-opacity="0.16" stroke-dasharray="3 3" />
+              <path d="M 14 68 C 27 14, 38 14, 96 14" stroke="#E87623" stroke-width="3" stroke-linecap="round" />
+              <circle cx="14" cy="68" r="3.5" fill="#E87623" />
+              <circle cx="96" cy="14" r="3.5" fill="#E87623" />
+            </svg>
+            <div style="font-size:13px; color:var(--text-secondary); flex:1; min-width:190px;">
+              <strong style="color:var(--text-primary); display:block; margin-bottom:4px;">After Effects Graph Editor</strong>
+              Speed Graph: <code>Out Influence 16%</code> → <code>In Influence 84%</code>.<br />
+              Frames a 30 fps: Entrada <strong>15 frames</strong> · Saída <strong>12 frames</strong>.
+            </div>
+          </div>
+        </div>
+
+        <div class="card" style="display:flex; flex-direction:column; gap:18px;">
+          <div>
+            <h3 style="font-size: 20px; margin-bottom: 8px;">Direção de Cor Naturalista (Lumetri)</h3>
+            <p style="font-size: 14px; color: var(--text-secondary);">
+              A captação preserva <strong>tons de pele reais e humanos</strong> com contraste sutil e balanço de branco limpo.
+              Evite filtros excessivamente frios ou laranjas na pele para que o <strong>#E87623</strong> gráfico mantenha impacto e pureza.
+            </p>
+          </div>
+
+          <div>
+            <h3 style="font-size: 20px; margin-bottom: 8px;">Identidade Sonora Tátil (Minimal Tactile)</h3>
+            <p style="font-size: 14px; color: var(--text-secondary); margin-bottom: 12px;">
+              Cliques macios de interface, <em>whooshes</em> suaves com corte <em>low-pass</em> (sem agudos estridentes) e cama musical editorial discreta.
+            </p>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Camada de Áudio</th>
+                    <th>Nível Alvo</th>
+                    <th>Observação</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Master Final</strong></td>
+                    <td><code>-14 LUFS</code></td>
+                    <td>True Peak máx. <code>-1.0 dBTP</code></td>
+                  </tr>
+                  <tr>
+                    <td><strong>Voz / Entrevista (A-Roll)</strong></td>
+                    <td><code>-12 a -6 dB</code></td>
+                    <td>EQ limpa, de-esser sutil, mono centralizado</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Trilha sob Fala</strong></td>
+                    <td><code>-30 a -24 dB</code></td>
+                    <td>Auto-ducking suave (fade 600ms)</td>
+                  </tr>
+                  <tr>
+                    <td><strong>SFX Táteis (Tarja / Card)</strong></td>
+                    <td><code>-20 a -16 dB</code></td>
+                    <td>Low-pass ~2.5 kHz para toque aveludado</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <button type="button" class="btn-ghost" id="copyAeCurveBtn" style="align-self:flex-start;">
+            Copiar Preset de Curva / Referência AE
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05. SIMULADOR INTERATIVO DE VÍDEO (MOGRT & LIBRAS) -->
+    <section id="simulador">
+      <span class="section-eyebrow">05 · Simulador de Vídeo &amp; MOGRT</span>
+      <h2>Tarjas, Legendas Acessíveis, LIBRAS &amp; Tela Final</h2>
+      <p class="section-lead">
+        Teste a composição real em <strong>16:9 (YouTube)</strong> e <strong>9:16 (Reels/Shorts)</strong>. Valide a convivência entre
+        tarja Keynote, legenda em pílula fosca, fonte em <code>JetBrains Mono</code>, marca d'água (40%) e a área segura de <strong>LIBRAS</strong>.
+      </p>
+
+      <div class="simulator-layout">
+        <!-- Painel de Controles -->
+        <div class="card sim-controls">
+          <div class="control-group">
+            <label>Proporção do Quadro</label>
+            <div class="segmented" style="width:100%;" id="simRatioSwitch">
+              <button type="button" class="active" data-ratio="16x9" style="flex:1;">16:9 YouTube</button>
+              <button type="button" data-ratio="9x16" style="flex:1;">9:16 Reels</button>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <label>Tema da Tarja (Lower Third)</label>
+            <div class="segmented" style="width:100%;" id="ltThemeSwitch">
+              <button type="button" class="active" data-lt="dark" style="flex:1;">Obsidian</button>
+              <button type="button" data-lt="light" style="flex:1;">Papel Claro</button>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <label>Editar Conteúdo da Tarja</label>
+            <input type="text" class="sim-input" id="ltNameInput" value="Dra. Mariana Alves" placeholder="Nome do especialista" />
+            <input type="text" class="sim-input" id="ltRoleInput" value="Diretora de Políticas Públicas · ACT Promoção da Saúde" placeholder="Cargo e afiliação" />
+            <button type="button" class="btn-primary" id="animateLtBtn" style="width:100%; justify-content:center;">▶ Animar Entrada da Tarja</button>
+          </div>
+
+          <div class="control-group">
+            <label>Camadas On-Screen</label>
+            <div class="toggle-list">
+              <label class="toggle-item">
+                <span>Tarja / Lower Third</span>
+                <input type="checkbox" id="chkLt" checked />
+              </label>
+              <label class="toggle-item">
+                <span>Legenda Acessível (2 linhas)</span>
+                <input type="checkbox" id="chkCaption" checked />
+              </label>
+              <label class="toggle-item">
+                <span>Fonte Científica (Mono)</span>
+                <input type="checkbox" id="chkSource" checked />
+              </label>
+              <label class="toggle-item">
+                <span>Logo Bug (Sup. Direito 40%)</span>
+                <input type="checkbox" id="chkBug" checked />
+              </label>
+              <label class="toggle-item">
+                <span>Grade Segura + Janela LIBRAS</span>
+                <input type="checkbox" id="chkSafe" checked />
+              </label>
+              <label class="toggle-item" style="border-color:var(--act-orange-border);">
+                <span>Prévia: Tela Final + Coalizão</span>
+                <input type="checkbox" id="chkEndcard" />
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Palco de Simulação -->
+        <div class="stage-wrapper">
+          <div class="video-frame has-libras" id="videoFrame">
+            <div class="footage-subject"></div>
+            <div class="footage-meta" id="frameSpecLabel">3840×2160 · 30fps · REC 00:01:14:08</div>
+
+            <!-- Marca D'água 40% -->
+            <div class="v-logo-bug" id="vLogoBug">
+              <span class="mini-mark">ACT</span>
+              <span>ACT Promoção da Saúde</span>
+            </div>
+
+            <!-- Fonte Científica Obrigatória -->
+            <div class="v-source" id="vSource">FONTE: OMS · INCA 2026</div>
+
+            <!-- Tarja / Lower Third -->
+            <div class="v-lower-third lt-dark" id="vLowerThird">
+              <div class="lt-accent-bar"></div>
+              <div>
+                <div class="lt-name" id="vLtName">Dra. Mariana Alves</div>
+                <div class="lt-role" id="vLtRole">Diretora de Políticas Públicas · ACT Promoção da Saúde</div>
+              </div>
+            </div>
+
+            <!-- Legenda Institucional Acessível (2 linhas, pílula fosca) -->
+            <div class="v-caption" id="vCaption">
+              A rotulagem frontal clara permite escolhas mais<br />saudáveis para todas as famílias brasileiras.
+            </div>
+
+            <!-- Grade Segura + LIBRAS / UI Reels -->
+            <div class="v-safe-overlay" id="vSafeOverlay">
+              <div class="safe-margin-box"></div>
+              <div class="libras-box">
+                JANELA LIBRAS
+                <span>22% × 34% · Margem 4%</span>
+              </div>
+              <div class="reels-dead-top">UI REELS / TOPO (250px)</div>
+              <div class="reels-dead-right">AÇÕES UI (160px)</div>
+              <div class="reels-dead-bottom">LEGENDA NATIVA / DESCRIÇÃO (420px)</div>
+            </div>
+
+            <!-- Tela Final Modular com Coalizão -->
+            <div class="v-endcard hidden-layer" id="vEndcard">
+              <div class="endcard-main">
+                <div class="endcard-eyebrow">Saúde é Direito · Políticas Públicas Baseadas em Evidências</div>
+                <div class="endcard-cta">Apoie a campanha e compartilhe informação confiável.</div>
+                <div class="endcard-url">actbr.org.br · @actbr</div>
+              </div>
+              <div class="endcard-coalition">
+                <span style="font-family:var(--font-mono); font-size:9.5px; color:#A3A7B0;">REALIZAÇÃO &amp; COALIZÃO</span>
+                <div class="coalition-slots">
+                  <div class="slot-box primary">ACT Promoção da Saúde</div>
+                  <div class="slot-box">+ Parceiro 01</div>
+                  <div class="slot-box">+ Parceiro 02</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06. CAPAS & THUMBNAILS (SISTEMA DUAL) -->
+    <section id="capas">
+      <span class="section-eyebrow">06 · Sistema Dual de Embalagem</span>
+      <h2>Thumbnails YouTube (16:9) &amp; Capas Reels (9:16)</h2>
+      <p class="section-lead">
+        No YouTube, impacto humano e leitura instantânea em 2 a 4 palavras. No Instagram, um template editorial padronizado
+        que protege a área de corte <strong>4:5</strong> do feed para manter a grade institucional coesa.
+      </p>
+
+      <div style="margin-bottom: 20px;">
+        <input
+          type="text"
+          id="coverHeadlineInput"
+          class="type-input"
+          value="O preço oculto dos ultraprocessados"
+          aria-label="Título de teste para capas"
+          placeholder="Edite o título das capas (ideal: 2 a 4 palavras)..."
+        />
+      </div>
+
+      <div class="packaging-grid">
+        <!-- YouTube 16:9 -->
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; flex-wrap:wrap; gap:8px;">
+            <h3 style="font-size:18px;">YouTube · Thumbnail 16:9 (1280×720 / 4K)</h3>
+            <span class="pill orange">Cena/Retrato + 2–4 palavras</span>
+          </div>
+
+          <div class="thumb-16x9">
+            <div style="display:flex; align-items:center; gap:8px;">
+              <span style="width:22px; height:22px; border-radius:6px; background:#E87623; color:#0B0C0E; font-family:var(--font-display); font-weight:700; font-size:10px; display:grid; place-items:center;">ACT</span>
+              <span style="font-family:var(--font-mono); font-size:11px; color:#A3A7B0;">ANÁLISE · POLÍTICA PÚBLICA</span>
+            </div>
+
+            <div>
+              <div class="thumb-accent-line"></div>
+              <div class="thumb-headline" id="ytThumbTitle">O preço oculto dos ultraprocessados</div>
+            </div>
+
+            <div class="yt-duration">08:42</div>
+          </div>
+
+          <p style="font-size:13px; color:var(--text-secondary); margin-top:14px;">
+            <strong>Regras:</strong> Texto sempre à esquerda (máx. 60% da largura); rosto/cena documental limpa à direita; evitar texto no canto inferior direito (coberto pelo selo de duração do YouTube).
+          </p>
+        </div>
+
+        <!-- Instagram Reels 9:16 -->
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; flex-wrap:wrap; gap:8px;">
+            <h3 style="font-size:18px;">Instagram · Capa Reels 9:16</h3>
+            <span class="pill">Grade Editorial 4:5</span>
+          </div>
+
+          <div class="reels-cover-wrap">
+            <div class="reels-9x16">
+              <div class="reels-4x5-frame">
+                <span class="reels-crop-label">CORTE FEED 4:5</span>
+                <div style="font-family:var(--font-mono); font-size:9.5px; font-weight:600; color:#B8530E; letter-spacing:0.06em;">ACT PROMOÇÃO DA SAÚDE</div>
+                <div class="reels-title" id="igCoverTitle">O preço oculto dos ultraprocessados</div>
+                <div style="height:4px; width:40px; border-radius:4px; background:#E87623; margin-bottom:10px;"></div>
+                <div style="font-family:var(--font-mono); font-size:9.5px; color:#525760;">EP. 01 · EVIDÊNCIAS 2026</div>
+              </div>
+            </div>
+          </div>
+
+          <p style="font-size:13px; color:var(--text-secondary); margin-top:14px;">
+            <strong>Regras:</strong> Todo título e assinatura permanecem estritamente dentro da caixa central <strong>1080×1350 (4:5)</strong>, garantindo simetria perfeita no perfil.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 07. ESPECIFICAÇÕES TÉCNICAS PREMIERE PRO & AFTER EFFECTS -->
+    <section id="tecnico">
+      <span class="section-eyebrow">07 · Padrão Técnico &amp; Operação</span>
+      <h2>Premiere Pro, After Effects &amp; Estrutura VIDEO_STUDIO</h2>
+      <p class="section-lead">
+        Especificações travadas para consistência entre editores, Dynamic Link sem gargalos e exportação padronizada.
+      </p>
+
+      <div class="two-col" style="margin-bottom: 20px;">
+        <div class="card">
+          <h3 style="font-size:19px; margin-bottom:14px;">Sequências &amp; Exportação Master</h3>
+          <div class="table-wrap">
+            <table>
+              <tbody>
+                <tr>
+                  <td><strong>Frame Rate Padrão</strong></td>
+                  <td><code>30 fps</code> (29,97 / 30p constante)</td>
+                </tr>
+                <tr>
+                  <td><strong>Master YouTube 16:9</strong></td>
+                  <td><code>3840 × 2160</code> (4K UHD) · H.264 (45–60 Mbps) / Apple ProRes 422</td>
+                </tr>
+                <tr>
+                  <td><strong>Master Vertical 9:16</strong></td>
+                  <td><code>1080 × 1920</code> · H.264 VBR 2-pass (15–20 Mbps)</td>
+                </tr>
+                <tr>
+                  <td><strong>Espaço de Cor</strong></td>
+                  <td><code>Rec.709</code> (Gamma 2.4 / Display Color Management ativo)</td>
+                </tr>
+                <tr>
+                  <td><strong>Loudness Final</strong></td>
+                  <td><code>-14 LUFS</code> integrado · True Peak máx. <code>-1.0 dBTP</code></td>
+                </tr>
+                <tr>
+                  <td><strong>Auto-Save Premiere</strong></td>
+                  <td>Direcionado para <code>01_Project_Files/Auto_Save/</code> (a cada 10 min)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 style="font-size:19px; margin-bottom:14px;">Checklist de Parâmetros MOGRT (Tarja)</h3>
+          <div class="table-wrap">
+            <table>
+              <tbody>
+                <tr>
+                  <td><strong>Propriedades Editáveis</strong></td>
+                  <td>Nome, Cargo/Afiliação, Tema (Obsidian / Papel), Duração Responsiva</td>
+                </tr>
+                <tr>
+                  <td><strong>Responsive Design — Time</strong></td>
+                  <td>Intro travada <code>0–15f</code> · Outro travada últimos <code>12f</code></td>
+                </tr>
+                <tr>
+                  <td><strong>Raio &amp; Borda</strong></td>
+                  <td><code>20px</code> (em 1080p) / <code>40px</code> (em 4K) · Borda <code>1px</code> 12%</td>
+                </tr>
+                <tr>
+                  <td><strong>Blur de Fundo</strong></td>
+                  <td>Gaussian Blur <code>20px</code> via Adjustment Layer mascarada</td>
+                </tr>
+                <tr>
+                  <td><strong>Barra Laranja ACT</strong></td>
+                  <td><code>#E87623</code> · Largura <code>8px</code> (4K) / <code>4px</code> (1080p) · Raio total</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="toolbar-row" style="margin-bottom:14px;">
+          <div>
+            <h3 style="font-size:19px;">Árvore de Pastas &amp; Tokens JSON</h3>
+            <p style="font-size:13.5px; color:var(--text-secondary);">Localizado em <code>D:\ACT\ANTIGRAVITY\VIDEO_STUDIO</code></p>
+          </div>
+          <button type="button" class="btn-primary" id="copyJsonBtn">Copiar design-tokens.json</button>
+        </div>
+
+        <div class="code-box"><span class="hl">VIDEO_STUDIO/</span>
+├── <span class="hl">00_Brand_System/</span>          <span class="cm"># Fonte única da marca ACT Promoção da Saúde</span>
+│   ├── 01_Brand_Guide/       <span class="cm"># index.html (este guia) + design-tokens.json</span>
+│   ├── 02_Logos_Marks/       <span class="cm"># SVG, PNG alfa, logo bug 40%, selos de coalizão</span>
+│   ├── 03_Fonts/             <span class="cm"># Space Grotesk, Inter, JetBrains Mono</span>
+│   ├── 04_MOGRTs_Templates/  <span class="cm"># Essential Graphics (.mogrt) &amp; mestres .aep</span>
+│   ├── 05_LUTs_Color/        <span class="cm"># LUTs naturalistas (.cube) &amp; presets Lumetri</span>
+│   ├── 06_Audio_Identity/    <span class="cm"># Cliques táteis, whooshes low-pass, vinhetas</span>
+│   └── 07_Thumbnail_Templates/
+├── 01_Shared_Assets/         <span class="cm"># B-roll recorrente, trilhas licenciadas, overlays</span>
+├── <span class="hl">02_Episode_Template/</span>      <span class="cm"># Duplicar para 03_Episodes/ a cada novo vídeo</span>
+│   ├── 01_Project_Files/     <span class="cm"># Premiere/ · After_Effects/ · Auto_Save/</span>
+│   ├── 02_Footage/           <span class="cm"># A-Roll/ · B-Roll/ · Screen_Recordings/</span>
+│   ├── 03_Audio/             <span class="cm"># VO_Dialogue/ · Music/ · SFX/</span>
+│   ├── 04_Graphics_Assets/   <span class="cm"># Images_Stills/ · Episode_MOGRTs/ · Thumbnails/</span>
+│   ├── 05_Scripts_Docs/      <span class="cm"># Roteiro, fontes científicas, capítulos</span>
+│   └── 06_Exports/           <span class="cm"># 01_Review_Drafts · 02_Master_16x9 · 03_Shorts_9x16 · 04_Thumbnails_Final</span>
+└── 03_Episodes/              <span class="cm"># EP001_AAAA-MM-DD_Tema-Curto</span></div>
+      </div>
+    </section>
+
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    // ==============================
+    // 1. Toast Helper
+    // ==============================
+    const toastEl = document.getElementById('toast');
+    let toastTimer;
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2400);
+    }
+
+    async function copyText(text, label) {
+      try {
+        await navigator.clipboard.writeText(text);
+        showToast(`Copiado (${label}): ${text}`);
+      } catch {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        ta.remove();
+        showToast(`Copiado (${label}): ${text}`);
+      }
+    }
+
+    // ==============================
+    // 2. Adaptive Dual-Mode Switcher
+    // ==============================
+    const htmlEl = document.documentElement;
+    const themeToggle = document.getElementById('themeToggle');
+    const themeLabel = document.getElementById('themeLabel');
+
+    themeToggle.addEventListener('click', () => {
+      const next = htmlEl.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      htmlEl.setAttribute('data-theme', next);
+      themeLabel.textContent = next === 'dark' ? 'Modo Obsidian' : 'Modo Papel Claro';
+      showToast(next === 'dark' ? 'Alternado para Modo Obsidian (Escuro)' : 'Alternado para Modo Papel Editorial (Claro)');
+    });
+
+    // ==============================
+    // 3. Color Palette & Copy Modes
+    // ==============================
+    const SWATCHES = [
+      {
+        name: 'Laranja ACT (Principal)',
+        tag: 'ACENTO 10%',
+        hex: '#E87623',
+        rgb: 'rgb(232, 118, 35)',
+        ae: '[0.9098, 0.4627, 0.1373, 1]',
+        ink: '#0B0C0E',
+        use: 'Assinatura visual, barras de tarja, destaques em fundo Obsidian e foco em capas.'
+      },
+      {
+        name: 'Laranja ACT Claro',
+        tag: 'TONAL +15%',
+        hex: '#F3924B',
+        rgb: 'rgb(243, 146, 75)',
+        ae: '[0.9529, 0.5725, 0.2941, 1]',
+        ink: '#0B0C0E',
+        use: 'Estados de hover, realce sutil e micro-detalhes luminosos sobre Obsidian.'
+      },
+      {
+        name: 'Laranja ACT Profundo',
+        tag: 'WCAG AA CLARO',
+        hex: '#B8530E',
+        rgb: 'rgb(184, 83, 14)',
+        ae: '[0.7216, 0.3255, 0.0549, 1]',
+        ink: '#F7F6F3',
+        use: 'Obrigatório para textos pequenos ou rótulos laranja sobre Papel Editorial (#F7F6F3).'
+      },
+      {
+        name: 'Obsidian (Canvas Escuro)',
+        tag: 'PRIMÁRIO ESCURO',
+        hex: '#0B0C0E',
+        rgb: 'rgb(11, 12, 14)',
+        ae: '[0.0431, 0.0471, 0.0549, 1]',
+        ink: '#F7F6F3',
+        use: 'Fundo principal de cartelas, divisores de capítulo, legendas e tela final.'
+      },
+      {
+        name: 'Superfície Elevada Escura',
+        tag: 'KEYNOTE CARD',
+        hex: '#16181D',
+        rgb: 'rgb(22, 24, 29)',
+        ae: '[0.0863, 0.0941, 0.1137, 1]',
+        ink: '#F7F6F3',
+        use: 'Tarjas (Lower Thirds) modo escuro e cards sobrepostos com sombra ambiente.'
+      },
+      {
+        name: 'Papel Editorial',
+        tag: 'PRIMÁRIO CLARO',
+        hex: '#F7F6F3',
+        rgb: 'rgb(247, 246, 243)',
+        ae: '[0.9686, 0.9647, 0.9529, 1]',
+        ink: '#111317',
+        use: 'Canvas claro para cartelas de contraste, citações e capas padronizadas de Reels.'
+      },
+      {
+        name: 'Tinta Editorial',
+        tag: 'TEXTO CLARO',
+        hex: '#111317',
+        rgb: 'rgb(17, 19, 23)',
+        ae: '[0.0667, 0.0745, 0.0902, 1]',
+        ink: '#F7F6F3',
+        use: 'Tipografia principal em superfícies claras (contraste AAA 17.4:1).'
+      },
+      {
+        name: 'Cinza Técnico',
+        tag: 'METADADOS',
+        hex: '#A3A7B0',
+        rgb: 'rgb(163, 167, 176)',
+        ae: '[0.6392, 0.6549, 0.6902, 1]',
+        ink: '#0B0C0E',
+        use: 'Cargos secundários, subtítulos discretos e metadados sobre fundo Obsidian.'
+      }
+    ];
+
+    let copyMode = 'hex';
+    const swatchGrid = document.getElementById('swatchGrid');
+
+    function renderSwatches() {
+      swatchGrid.innerHTML = SWATCHES.map((s) => {
+        const val = s[copyMode];
+        const tagBg = s.ink === '#0B0C0E' ? 'rgba(11,12,14,0.14)' : 'rgba(247,246,243,0.14)';
+        return `
+          <div class="swatch-card" data-val="${val}" data-name="${s.name}">
+            <div class="swatch-preview" style="background:${s.hex}; color:${s.ink};">
+              <span class="swatch-tag" style="background:${tagBg}; color:${s.ink};">${s.tag}</span>
+              <span class="swatch-copy-hint">Clique para copiar</span>
+            </div>
+            <div class="swatch-body">
+              <div class="swatch-name">${s.name}</div>
+              <div class="swatch-code">${val}</div>
+              <div class="swatch-use">${s.use}</div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      swatchGrid.querySelectorAll('.swatch-card').forEach((card) => {
+        card.addEventListener('click', () => {
+          copyText(card.dataset.val, card.dataset.name);
+        });
+      });
+    }
+
+    document.querySelectorAll('[data-copy-mode]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('[data-copy-mode]').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        copyMode = btn.dataset.copyMode;
+        renderSwatches();
+      });
+    });
+
+    renderSwatches();
+
+    // ==============================
+    // 4. Typography Sandbox
+    // ==============================
+    const typeLiveInput = document.getElementById('typeLiveInput');
+    const sampleHero = document.getElementById('sampleHero');
+    const sampleBody = document.getElementById('sampleBody');
+
+    typeLiveInput.addEventListener('input', (e) => {
+      const txt = e.target.value.trim() || 'Políticas públicas salvam vidas.';
+      sampleHero.textContent = txt;
+      sampleBody.textContent = `${txt} A regulação baseada em evidências protege toda a população.`;
+    });
+
+    const TYPE_SPECS = {
+      '4k': {
+        hero: 'Space Grotesk · Bold 700 · 128px · -3% · LH 1.05',
+        name: 'Space Grotesk · Bold 700 · 56px · -1.5% · LH 1.15',
+        caption: 'Inter · SemiBold 600 · 52px · Máx. 2 linhas · LH 1.35',
+        mono: 'JetBrains Mono · Medium 500 · 26px · +2% · LH 1.40',
+        heroSize: '44px'
+      },
+      '9x16': {
+        hero: 'Space Grotesk · Bold 700 · 84px · -3% · LH 1.05',
+        name: 'Space Grotesk · Bold 700 · 42px · -1.5% · LH 1.15',
+        caption: 'Inter · SemiBold 600 · 42px · Máx. 2 linhas · LH 1.32',
+        mono: 'JetBrains Mono · Medium 500 · 22px · +2% · LH 1.35',
+        heroSize: '32px'
+      }
+    };
+
+    document.querySelectorAll('#typeFormatSwitch button').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#typeFormatSwitch button').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        const spec = TYPE_SPECS[btn.dataset.format];
+        document.getElementById('metaHero').textContent = spec.hero;
+        document.getElementById('metaName').textContent = spec.name;
+        document.getElementById('metaCaption').textContent = spec.caption;
+        document.getElementById('metaMono').textContent = spec.mono;
+        sampleHero.style.fontSize = spec.heroSize;
+      });
+    });
+
+    // ==============================
+    // 5. Motion Playground
+    // ==============================
+    const motionCard = document.getElementById('motionDemoCard');
+    document.getElementById('replayMotionBtn').addEventListener('click', () => {
+      motionCard.classList.add('is-hidden');
+      setTimeout(() => {
+        motionCard.classList.remove('is-hidden');
+      }, 220);
+    });
+
+    document.getElementById('toggleMotionBtn').addEventListener('click', () => {
+      motionCard.classList.toggle('is-hidden');
+    });
+
+    document.getElementById('copyAeCurveBtn').addEventListener('click', () => {
+      const preset = `ACT Keynote Glide (30fps) | CSS: cubic-bezier(0.16, 1, 0.3, 1) | AE Speed Graph: Out 16% -> In 84% | Enter: 15f (500ms) | Exit: 12f (400ms) | Offset Y: +28px (1080p) / +56px (4K)`;
+      copyText(preset, 'Motion AE');
+    });
+
+    // ==============================
+    // 6. Video Stage Simulator
+    // ==============================
+    const videoFrame = document.getElementById('videoFrame');
+    const frameSpecLabel = document.getElementById('frameSpecLabel');
+    const vLowerThird = document.getElementById('vLowerThird');
+    const vLtName = document.getElementById('vLtName');
+    const vLtRole = document.getElementById('vLtRole');
+    const vCaption = document.getElementById('vCaption');
+    const vSource = document.getElementById('vSource');
+    const vLogoBug = document.getElementById('vLogoBug');
+    const vSafeOverlay = document.getElementById('vSafeOverlay');
+    const vEndcard = document.getElementById('vEndcard');
+
+    document.querySelectorAll('#simRatioSwitch button').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#simRatioSwitch button').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        const isVert = btn.dataset.ratio === '9x16';
+        videoFrame.classList.toggle('is-vertical', isVert);
+        frameSpecLabel.textContent = isVert
+          ? '1080×1920 · 30fps · 9:16 REELS'
+          : '3840×2160 · 30fps · REC 00:01:14:08';
+      });
+    });
+
+    document.querySelectorAll('#ltThemeSwitch button').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#ltThemeSwitch button').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        const isLight = btn.dataset.lt === 'light';
+        vLowerThird.classList.toggle('lt-light', isLight);
+        vLowerThird.classList.toggle('lt-dark', !isLight);
+      });
+    });
+
+    document.getElementById('ltNameInput').addEventListener('input', (e) => {
+      vLtName.textContent = e.target.value || 'Nome do Especialista';
+    });
+
+    document.getElementById('ltRoleInput').addEventListener('input', (e) => {
+      vLtRole.textContent = e.target.value || 'Cargo · ACT Promoção da Saúde';
+    });
+
+    document.getElementById('animateLtBtn').addEventListener('click', () => {
+      if (vLowerThird.classList.contains('hidden-layer')) return;
+      vLowerThird.classList.add('lt-anim-out');
+      setTimeout(() => vLowerThird.classList.remove('lt-anim-out'), 240);
+    });
+
+    function bindToggle(checkboxId, targetEl, extraCb) {
+      const cb = document.getElementById(checkboxId);
+      cb.addEventListener('change', () => {
+        targetEl.classList.toggle('hidden-layer', !cb.checked);
+        if (extraCb) extraCb(cb.checked);
+      });
+    }
+
+    bindToggle('chkLt', vLowerThird);
+    bindToggle('chkCaption', vCaption);
+    bindToggle('chkSource', vSource);
+    bindToggle('chkBug', vLogoBug);
+    bindToggle('chkSafe', vSafeOverlay, (on) => {
+      videoFrame.classList.toggle('has-libras', on);
+    });
+    bindToggle('chkEndcard', vEndcard);
+
+    // ==============================
+    // 7. Dual Packaging Live Title
+    // ==============================
+    const coverHeadlineInput = document.getElementById('coverHeadlineInput');
+    const ytThumbTitle = document.getElementById('ytThumbTitle');
+    const igCoverTitle = document.getElementById('igCoverTitle');
+
+    coverHeadlineInput.addEventListener('input', (e) => {
+      const val = e.target.value.trim() || 'O preço oculto dos ultraprocessados';
+      ytThumbTitle.textContent = val;
+      igCoverTitle.textContent = val;
+    });
+
+    // ==============================
+    // 8. Copy Full Design Tokens JSON
+    // ==============================
+    const TOKENS_JSON = {
+      brand: 'ACT Promoção da Saúde',
+      language: 'pt-BR',
+      nle: ['Adobe Premiere Pro', 'Adobe After Effects'],
+      colors: {
+        actOrange: '#E87623',
+        actOrangeLight: '#F3924B',
+        actOrangeDeepWCAG: '#B8530E',
+        obsidian: '#0B0C0E',
+        surfaceElevatedDark: '#16181D',
+        editorialPaper: '#F7F6F3',
+        inkLight: '#111317',
+        neutralMeta: '#A3A7B0'
+      },
+      typography: {
+        display: 'Space Grotesk',
+        body: 'Inter',
+        mono: 'JetBrains Mono'
+      },
+      motion: {
+        profile: 'Confident Keynote Glide',
+        cubicBezier: [0.16, 1, 0.3, 1],
+        enterMs: 500,
+        exitMs: 420
+      },
+      video: {
+        fps: 30,
+        master16x9: '3840x2160',
+        master9x16: '1080x1920',
+        loudnessLUFS: -14,
+        truePeakDBTP: -1.0,
+        librasSafeZone16x9: { position: 'bottom-right', widthPercent: 22, heightPercent: 34 }
+      }
+    };
+
+    document.getElementById('copyJsonBtn').addEventListener('click', () => {
+      copyText(JSON.stringify(TOKENS_JSON, null, 2), 'design-tokens.json');
+    });
+
+    // Active nav highlight on scroll
+    const navLinks = document.querySelectorAll('.nav-pills a');
+    const sections = document.querySelectorAll('main section');
+    window.addEventListener('scroll', () => {
+      let current = sections[0].id;
+      sections.forEach((sec) => {
+        if (window.scrollY >= sec.offsetTop - 130) current = sec.id;
+      });
+      navLinks.forEach((a) => {
+        a.classList.toggle('active', a.getAttribute('href') === `#${current}`);
+      });
+    }, { passive: true });
+  </script>
+</body>
+</html>
