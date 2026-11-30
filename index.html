@@ -121,19 +121,170 @@
       flex-shrink: 0;
     }
 
-    .brand-dot {
-      width: 34px;
-      height: 34px;
-      border-radius: 11px;
-      background: var(--act-orange);
+    .brand-logo-img {
+      height: 36px;
+      width: auto;
+      max-width: 110px;
+      object-fit: contain;
+      display: block;
+      transition: opacity var(--dur-micro) var(--ease-keynote);
+    }
+
+    /* Logos & Marks Showcase */
+    .logo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+      margin-bottom: 24px;
+    }
+
+    .logo-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--r-card);
+      overflow: hidden;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      transition: transform var(--dur-micro) var(--ease-keynote), border-color var(--dur-micro) var(--ease-keynote);
+    }
+
+    .logo-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--act-orange);
+    }
+
+    .logo-stage {
+      height: 190px;
+      padding: 28px;
       display: grid;
       place-items: center;
+      position: relative;
+      border-bottom: 1px solid var(--border-subtle);
+      transition: background var(--dur-micro) var(--ease-keynote);
+    }
+
+    .logo-stage.bg-paper { background: #F7F6F3; }
+    .logo-stage.bg-white { background: #FFFFFF; }
+    .logo-stage.bg-obsidian { background: #0B0C0E; }
+    .logo-stage.bg-orange { background: #E87623; }
+
+    .logo-stage img {
+      max-height: 116px;
+      max-width: 82%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      display: block;
+      transition: opacity var(--dur-micro) var(--ease-keynote), transform var(--dur-micro) var(--ease-keynote);
+    }
+
+    .logo-stage-badge {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: var(--r-pill);
+    }
+
+    .logo-stage.bg-obsidian .logo-stage-badge {
+      background: rgba(255, 255, 255, 0.12);
+      color: #F7F6F3;
+    }
+
+    .logo-stage.bg-paper .logo-stage-badge,
+    .logo-stage.bg-white .logo-stage-badge {
+      background: rgba(11, 12, 14, 0.08);
+      color: #111317;
+    }
+
+    .logo-stage.bg-orange .logo-stage-badge {
+      background: rgba(11, 12, 14, 0.18);
       color: #0B0C0E;
-      font-family: var(--font-display);
-      font-weight: 700;
-      font-size: 13px;
-      letter-spacing: -0.02em;
-      box-shadow: 0 8px 20px -6px rgba(232, 118, 35, 0.55);
+    }
+
+    .logo-bug-preview-chip {
+      position: absolute;
+      bottom: 12px;
+      right: 14px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: rgba(247, 246, 243, 0.72);
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 4px 9px;
+      border-radius: var(--r-pill);
+      cursor: pointer;
+    }
+
+    .logo-card-body {
+      padding: 20px 22px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+    }
+
+    .logo-url-line {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--accent-text);
+      background: var(--bg-surface-2);
+      padding: 7px 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border-subtle);
+      word-break: break-all;
+    }
+
+    .logo-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: auto;
+      padding-top: 6px;
+    }
+
+    .logo-actions a {
+      text-decoration: none;
+    }
+
+    .v-logo-bug img {
+      height: 36px;
+      width: auto;
+      object-fit: contain;
+      display: block;
+    }
+
+    .video-frame.is-vertical .v-logo-bug img {
+      height: 28px;
+    }
+
+    .endcard-logo-img {
+      height: 34px;
+      width: auto;
+      object-fit: contain;
+      display: block;
+    }
+
+    .thumb-logo-img {
+      height: 38px;
+      width: auto;
+      object-fit: contain;
+      display: block;
+    }
+
+    .reels-logo-img {
+      height: 34px;
+      width: auto;
+      object-fit: contain;
+      display: block;
+      margin-bottom: 8px;
     }
 
     .brand-title {
@@ -1325,21 +1476,27 @@
   <header class="topbar">
     <div class="topbar-inner">
       <a class="brand-mark" href="#visao-geral">
-        <div class="brand-dot">ACT</div>
+        <img
+          id="headerLogoImg"
+          class="brand-logo-img"
+          src="https://actbr.org.br/wp-content/uploads/2026/11/SELO-20-branco.png"
+          alt="Logo ACT Promoção da Saúde — Selo 20 Anos"
+        />
         <div>
           <span class="brand-title">ACT Promoção da Saúde</span>
-          <span class="brand-sub">Sistema de Design Audiovisual · v1.0</span>
+          <span class="brand-sub">Sistema de Design Audiovisual · v1.1</span>
         </div>
       </a>
 
       <nav class="nav-pills" aria-label="Navegação do guia">
         <a href="#visao-geral" class="active">01. Visão Geral</a>
-        <a href="#cores">02. Cores</a>
-        <a href="#tipografia">03. Tipografia</a>
-        <a href="#motion">04. Motion &amp; Áudio</a>
-        <a href="#simulador">05. Simulador MOGRT</a>
-        <a href="#capas">06. Capas</a>
-        <a href="#tecnico">07. Specs Premiere/AE</a>
+        <a href="#logotipos">02. Logotipos</a>
+        <a href="#cores">03. Cores</a>
+        <a href="#tipografia">04. Tipografia</a>
+        <a href="#motion">05. Motion &amp; Áudio</a>
+        <a href="#simulador">06. Simulador MOGRT</a>
+        <a href="#capas">07. Capas</a>
+        <a href="#tecnico">08. Specs Premiere/AE</a>
       </nav>
 
       <button class="theme-toggle" id="themeToggle" type="button" title="Alternar polaridade entre Obsidian e Papel Editorial">
@@ -1406,9 +1563,133 @@
       </div>
     </section>
 
-    <!-- 02. CORES & CONTRASTE WCAG -->
+    <!-- 02. LOGOTIPOS & APLICAÇÕES OFICIAIS -->
+    <section id="logotipos">
+      <span class="section-eyebrow">02 · Logotipos &amp; Aplicações Oficiais</span>
+      <h2>Selo ACT 20 Anos — Versões Oficiais</h2>
+      <p class="section-lead">
+        Assinaturas oficiais da <strong>ACT Promoção da Saúde</strong> linkadas diretamente ao repositório institucional e integradas
+        automaticamente ao simulador de vídeo e às capas deste guia. Salve também cópias locais em
+        <code>00_Brand_System/02_Logos_Marks/</code> para uso offline no Premiere Pro e After Effects.
+      </p>
+
+      <div class="toolbar-row">
+        <div class="segmented" id="logoBgTester" role="group" aria-label="Testar fundo do logo colorido">
+          <button type="button" class="active" data-logo-bg="bg-white">Fundo Branco</button>
+          <button type="button" data-logo-bg="bg-paper">Papel Editorial</button>
+          <button type="button" data-logo-bg="bg-obsidian">Obsidian Escuro</button>
+        </div>
+        <span class="pill orange">3 versões oficiais configuradas · PNG canal alfa</span>
+      </div>
+
+      <div class="logo-grid">
+        <!-- Colorido (Principal) -->
+        <article class="logo-card">
+          <div class="logo-stage bg-white" id="stageLogoColor">
+            <span class="logo-stage-badge">PRINCIPAL · COLORIDO</span>
+            <img src="https://actbr.org.br/wp-content/uploads/2026/11/SELO-20-color.png" alt="ACT Promoção da Saúde — Selo 20 Anos Colorido" />
+          </div>
+          <div class="logo-card-body">
+            <h3 style="font-size:18px;">Colorido (Principal)</h3>
+            <p style="font-size:13px; color:var(--text-secondary);">
+              Uso preferencial sobre <strong>Papel Editorial (#F7F6F3)</strong> e superfícies claras: capas editoriais de Reels (9:16), cartelas claras e aberturas institucionais.
+            </p>
+            <div class="logo-url-line">https://actbr.org.br/wp-content/uploads/2026/11/SELO-20-color.png</div>
+            <div class="logo-actions">
+              <button type="button" class="btn-primary" data-copy-logo="https://actbr.org.br/wp-content/uploads/2026/11/SELO-20-color.png" data-logo-label="Logo Colorido">Copiar URL</button>
+              <a class="btn-ghost" href="https://actbr.org.br/wp-content/uploads/2026/11/SELO-20-color.png" target="_blank" rel="noopener">Abrir / Baixar PNG ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Branco (Negativo / Logo Bug) -->
+        <article class="logo-card">
+          <div class="logo-stage bg-obsidian">
+            <span class="logo-stage-badge">NEGATIVO · FUNDO ESCURO &amp; BUG</span>
+            <img id="imgLogoWhitePreview" src="https://actbr.org.br/wp-content/uploads/2026/11/SELO-20-branco.png" alt="ACT Promoção da Saúde — Selo 20 Anos Branco" />
+            <button type="button" class="logo-bug-preview-chip" id="toggleBugOpacityBtn" title="Alternar prévia entre 100% e 40% (Logo Bug)">
+              Opacidade: <strong id="bugOpacityLabel">100%</strong> (testar 40%)
+            </button>
+          </div>
+          <div class="logo-card-body">
+            <h3 style="font-size:18px;">Branco (Fundo Escuro / Logo Bug)</h3>
+            <p style="font-size:13px; color:var(--text-secondary);">
+              Versão obrigatória sobre vídeo em <strong>40% de opacidade</strong> (canto superior direito), tela final Obsidian, thumbnails 16:9 e co-realizações sobre fundo escuro.
+            </p>
+            <div class="logo-url-line">https://actbr.org.br/wp-content/uploads/2026/11/SELO-20-branco.png</div>
+            <div class="logo-actions">
+              <button type="button" class="btn-primary" data-copy-logo="https://actbr.org.br/wp-content/uploads/2026/11/SELO-20-branco.png" data-logo-label="Logo Branco">Copiar URL</button>
+              <a class="btn-ghost" href="https://actbr.org.br/wp-content/uploads/2026/11/SELO-20-branco.png" target="_blank" rel="noopener">Abrir / Baixar PNG ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Preto (Monocromático Positivo) -->
+        <article class="logo-card">
+          <div class="logo-stage bg-paper">
+            <span class="logo-stage-badge">MONOCROMÁTICO · FUNDO CLARO</span>
+            <img src="https://actbr.org.br/wp-content/uploads/2026/11/SELO-20-preto.png" alt="ACT Promoção da Saúde — Selo 20 Anos Preto" />
+          </div>
+          <div class="logo-card-body">
+            <h3 style="font-size:18px;">Preto (Fundo Claro)</h3>
+            <p style="font-size:13px; color:var(--text-secondary);">
+              Uso em peças monocromáticas de alto contraste sobre <strong>Papel Editorial (#F7F6F3)</strong>, selos discretos em relatórios gráficos e cartelas editoriais minimalistas.
+            </p>
+            <div class="logo-url-line">https://actbr.org.br/wp-content/uploads/2026/11/SELO-20-preto.png</div>
+            <div class="logo-actions">
+              <button type="button" class="btn-primary" data-copy-logo="https://actbr.org.br/wp-content/uploads/2026/11/SELO-20-preto.png" data-logo-label="Logo Preto">Copiar URL</button>
+              <a class="btn-ghost" href="https://actbr.org.br/wp-content/uploads/2026/11/SELO-20-preto.png" target="_blank" rel="noopener">Abrir / Baixar PNG ↗</a>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div class="card">
+        <h3 style="font-size:19px; margin-bottom:12px;">Regras de Aplicação em Vídeo (Premiere Pro &amp; After Effects)</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Contexto</th>
+                <th>Versão Oficial</th>
+                <th>Altura Recomendada</th>
+                <th>Posicionamento &amp; Opacidade</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Logo Bug (Marca D'água 16:9)</strong></td>
+                <td><code>SELO-20-branco.png</code></td>
+                <td><code>140–160 px</code> em 4K UHD</td>
+                <td>Canto superior direito · Margem <code>4%</code> · Opacidade <code>40%</code></td>
+              </tr>
+              <tr>
+                <td><strong>Logo Bug (Vertical 9:16)</strong></td>
+                <td><code>SELO-20-branco.png</code></td>
+                <td><code>96–110 px</code> em 1080×1920</td>
+                <td>Canto superior direito (abaixo da zona morta de <code>250px</code>) · <code>40%</code></td>
+              </tr>
+              <tr>
+                <td><strong>Tela Final Obsidian + Coalizão</strong></td>
+                <td><code>SELO-20-branco.png</code></td>
+                <td><code>160–200 px</code> (4K) · <code>110 px</code> (9:16)</td>
+                <td>Slot primário de realização · <code>100%</code> · Alinhado ao centro óptico com parceiros</td>
+              </tr>
+              <tr>
+                <td><strong>Capas Editoriais Claras (Reels 4:5)</strong></td>
+                <td><code>SELO-20-color.png</code> ou <code>preto</code></td>
+                <td><code>120–140 px</code> em 1080×1920</td>
+                <td>Dentro da área segura <code>4:5</code> · Respiro mínimo de <code>24px</code> em todos os lados</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03. CORES & CONTRASTE WCAG -->
     <section id="cores">
-      <span class="section-eyebrow">02 · Sistema Cromático</span>
+      <span class="section-eyebrow">03 · Sistema Cromático</span>
       <h2>Monocromático Estrito + Laranja ACT</h2>
       <p class="section-lead">
         Nenhuma cor secundária compete com a mensagem. O preto Obsidian e o branco Papel Editorial criam respiro e credibilidade,
@@ -1478,9 +1759,9 @@
       </div>
     </section>
 
-    <!-- 03. TIPOGRAFIA -->
+    <!-- 04. TIPOGRAFIA -->
     <section id="tipografia">
-      <span class="section-eyebrow">03 · Sistema Tipográfico</span>
+      <span class="section-eyebrow">04 · Sistema Tipográfico</span>
       <h2>Geometric Sans + Technical Mono</h2>
       <p class="section-lead">
         <strong>Space Grotesk</strong> traz presença editorial contemporânea; <strong>Inter</strong> garante leitura impecável em legendas e cargos;
@@ -1549,9 +1830,9 @@
       </div>
     </section>
 
-    <!-- 04. MOTION & IDENTIDADE SONORA -->
+    <!-- 05. MOTION & IDENTIDADE SONORA -->
     <section id="motion">
-      <span class="section-eyebrow">04 · Física de Movimento, Cor &amp; Som</span>
+      <span class="section-eyebrow">05 · Física de Movimento, Cor &amp; Som</span>
       <h2>Confident Keynote Glide &amp; Áudio Tátil</h2>
       <p class="section-lead">
         Movimentos serenos transmitem rigor científico. Sem saltos elásticos ou exageros: entrada em desaceleração exponencial suave
@@ -1651,9 +1932,9 @@
       </div>
     </section>
 
-    <!-- 05. SIMULADOR INTERATIVO DE VÍDEO (MOGRT & LIBRAS) -->
+    <!-- 06. SIMULADOR INTERATIVO DE VÍDEO (MOGRT & LIBRAS) -->
     <section id="simulador">
-      <span class="section-eyebrow">05 · Simulador de Vídeo &amp; MOGRT</span>
+      <span class="section-eyebrow">06 · Simulador de Vídeo &amp; MOGRT</span>
       <h2>Tarjas, Legendas Acessíveis, LIBRAS &amp; Tela Final</h2>
       <p class="section-lead">
         Teste a composição real em <strong>16:9 (YouTube)</strong> e <strong>9:16 (Reels/Shorts)</strong>. Valide a convivência entre
@@ -1723,10 +2004,9 @@
             <div class="footage-subject"></div>
             <div class="footage-meta" id="frameSpecLabel">3840×2160 · 30fps · REC 00:01:14:08</div>
 
-            <!-- Marca D'água 40% -->
+            <!-- Marca D'água 40% (Selo Oficial Branco) -->
             <div class="v-logo-bug" id="vLogoBug">
-              <span class="mini-mark">ACT</span>
-              <span>ACT Promoção da Saúde</span>
+              <img src="https://actbr.org.br/wp-content/uploads/2026/11/SELO-20-branco.png" alt="Logo Bug ACT Promoção da Saúde (40%)" />
             </div>
 
             <!-- Fonte Científica Obrigatória -->
@@ -1768,7 +2048,9 @@
               <div class="endcard-coalition">
                 <span style="font-family:var(--font-mono); font-size:9.5px; color:#A3A7B0;">REALIZAÇÃO &amp; COALIZÃO</span>
                 <div class="coalition-slots">
-                  <div class="slot-box primary">ACT Promoção da Saúde</div>
+                  <div class="slot-box primary" style="padding:5px 10px; display:flex; align-items:center;">
+                    <img class="endcard-logo-img" src="https://actbr.org.br/wp-content/uploads/2026/11/SELO-20-branco.png" alt="ACT Promoção da Saúde" />
+                  </div>
                   <div class="slot-box">+ Parceiro 01</div>
                   <div class="slot-box">+ Parceiro 02</div>
                 </div>
@@ -1779,9 +2061,9 @@
       </div>
     </section>
 
-    <!-- 06. CAPAS & THUMBNAILS (SISTEMA DUAL) -->
+    <!-- 07. CAPAS & THUMBNAILS (SISTEMA DUAL) -->
     <section id="capas">
-      <span class="section-eyebrow">06 · Sistema Dual de Embalagem</span>
+      <span class="section-eyebrow">07 · Sistema Dual de Embalagem</span>
       <h2>Thumbnails YouTube (16:9) &amp; Capas Reels (9:16)</h2>
       <p class="section-lead">
         No YouTube, impacto humano e leitura instantânea em 2 a 4 palavras. No Instagram, um template editorial padronizado
@@ -1808,8 +2090,8 @@
           </div>
 
           <div class="thumb-16x9">
-            <div style="display:flex; align-items:center; gap:8px;">
-              <span style="width:22px; height:22px; border-radius:6px; background:#E87623; color:#0B0C0E; font-family:var(--font-display); font-weight:700; font-size:10px; display:grid; place-items:center;">ACT</span>
+            <div style="display:flex; align-items:center; gap:12px;">
+              <img class="thumb-logo-img" src="https://actbr.org.br/wp-content/uploads/2026/11/SELO-20-branco.png" alt="ACT Promoção da Saúde — Selo 20 Anos" />
               <span style="font-family:var(--font-mono); font-size:11px; color:#A3A7B0;">ANÁLISE · POLÍTICA PÚBLICA</span>
             </div>
 
@@ -1830,14 +2112,17 @@
         <div class="card">
           <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; flex-wrap:wrap; gap:8px;">
             <h3 style="font-size:18px;">Instagram · Capa Reels 9:16</h3>
-            <span class="pill">Grade Editorial 4:5</span>
+            <div class="segmented" id="reelsLogoSwitch">
+              <button type="button" class="active" data-reels-logo="color">Colorido</button>
+              <button type="button" data-reels-logo="preto">Preto</button>
+            </div>
           </div>
 
           <div class="reels-cover-wrap">
             <div class="reels-9x16">
               <div class="reels-4x5-frame">
                 <span class="reels-crop-label">CORTE FEED 4:5</span>
-                <div style="font-family:var(--font-mono); font-size:9.5px; font-weight:600; color:#B8530E; letter-spacing:0.06em;">ACT PROMOÇÃO DA SAÚDE</div>
+                <img id="reelsLogoImg" class="reels-logo-img" src="https://actbr.org.br/wp-content/uploads/2026/11/SELO-20-color.png" alt="ACT Promoção da Saúde" />
                 <div class="reels-title" id="igCoverTitle">O preço oculto dos ultraprocessados</div>
                 <div style="height:4px; width:40px; border-radius:4px; background:#E87623; margin-bottom:10px;"></div>
                 <div style="font-family:var(--font-mono); font-size:9.5px; color:#525760;">EP. 01 · EVIDÊNCIAS 2026</div>
@@ -1852,9 +2137,9 @@
       </div>
     </section>
 
-    <!-- 07. ESPECIFICAÇÕES TÉCNICAS PREMIERE PRO & AFTER EFFECTS -->
+    <!-- 08. ESPECIFICAÇÕES TÉCNICAS PREMIERE PRO & AFTER EFFECTS -->
     <section id="tecnico">
-      <span class="section-eyebrow">07 · Padrão Técnico &amp; Operação</span>
+      <span class="section-eyebrow">08 · Padrão Técnico &amp; Operação</span>
       <h2>Premiere Pro, After Effects &amp; Estrutura VIDEO_STUDIO</h2>
       <p class="section-lead">
         Especificações travadas para consistência entre editores, Dynamic Link sem gargalos e exportação padronizada.
@@ -1989,17 +2274,60 @@
     }
 
     // ==============================
-    // 2. Adaptive Dual-Mode Switcher
+    // 2. Adaptive Dual-Mode Switcher + Logo Sync
     // ==============================
+    const LOGOS = {
+      color: 'https://actbr.org.br/wp-content/uploads/2026/11/SELO-20-color.png',
+      branco: 'https://actbr.org.br/wp-content/uploads/2026/11/SELO-20-branco.png',
+      preto: 'https://actbr.org.br/wp-content/uploads/2026/11/SELO-20-preto.png'
+    };
+
     const htmlEl = document.documentElement;
     const themeToggle = document.getElementById('themeToggle');
     const themeLabel = document.getElementById('themeLabel');
+    const headerLogoImg = document.getElementById('headerLogoImg');
 
     themeToggle.addEventListener('click', () => {
       const next = htmlEl.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
       htmlEl.setAttribute('data-theme', next);
       themeLabel.textContent = next === 'dark' ? 'Modo Obsidian' : 'Modo Papel Claro';
+      headerLogoImg.src = next === 'dark' ? LOGOS.branco : LOGOS.color;
       showToast(next === 'dark' ? 'Alternado para Modo Obsidian (Escuro)' : 'Alternado para Modo Papel Editorial (Claro)');
+    });
+
+    // Logo Showcase Interactive Controls
+    const stageLogoColor = document.getElementById('stageLogoColor');
+    document.querySelectorAll('#logoBgTester button').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#logoBgTester button').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        stageLogoColor.classList.remove('bg-white', 'bg-paper', 'bg-obsidian');
+        stageLogoColor.classList.add(btn.dataset.logoBg);
+      });
+    });
+
+    const imgLogoWhitePreview = document.getElementById('imgLogoWhitePreview');
+    const bugOpacityLabel = document.getElementById('bugOpacityLabel');
+    let bugAt40 = false;
+    document.getElementById('toggleBugOpacityBtn').addEventListener('click', () => {
+      bugAt40 = !bugAt40;
+      imgLogoWhitePreview.style.opacity = bugAt40 ? '0.4' : '1';
+      bugOpacityLabel.textContent = bugAt40 ? '40%' : '100%';
+    });
+
+    document.querySelectorAll('[data-copy-logo]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        copyText(btn.dataset.copyLogo, btn.dataset.logoLabel);
+      });
+    });
+
+    const reelsLogoImg = document.getElementById('reelsLogoImg');
+    document.querySelectorAll('#reelsLogoSwitch button').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#reelsLogoSwitch button').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        reelsLogoImg.src = btn.dataset.reelsLogo === 'preto' ? LOGOS.preto : LOGOS.color;
+      });
     });
 
     // ==============================
@@ -2270,6 +2598,11 @@
       brand: 'ACT Promoção da Saúde',
       language: 'pt-BR',
       nle: ['Adobe Premiere Pro', 'Adobe After Effects'],
+      logos: {
+        colorido: 'https://actbr.org.br/wp-content/uploads/2026/11/SELO-20-color.png',
+        branco: 'https://actbr.org.br/wp-content/uploads/2026/11/SELO-20-branco.png',
+        preto: 'https://actbr.org.br/wp-content/uploads/2026/11/SELO-20-preto.png'
+      },
       colors: {
         actOrange: '#E87623',
         actOrangeLight: '#F3924B',
